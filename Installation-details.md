@@ -2,7 +2,7 @@
 
 # Getting Started
 
-Install a Python <= 3.8.x version using [pyenv](https://github.com/pyenv/pyenv) (recommended)
+Install a Python <= 3.8.x version using [pyenv](https://github.com/pyenv/pyenv) (**recommended**)
 
 ### Windows
 
