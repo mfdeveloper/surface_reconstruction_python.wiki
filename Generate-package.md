@@ -53,6 +53,8 @@ First, publish to https://test.pypi.org and verify if everything is ok with this
   password = pypi-[your-token-here]
 ```
 
+2. Publish to test.pypi.org with [twine](https://pypi.org/project/twine)
+
 ```bash
 # Install "twine" package if is not installed
 pip install twine
@@ -61,7 +63,7 @@ pip install twine
 twine upload --repository testpypi dist/*
 ```
 
-Now, you can test `pip install` from the command line:
+3. Now, you can test `pip install` from the command line:
 
 ```bash
 pip install --index-url https://test.pypi.org/simple surface_reconstruction
@@ -69,7 +71,20 @@ pip install --index-url https://test.pypi.org/simple surface_reconstruction
 
 ### Pypi official environment
 
-Do the same commands above, and just remove the `--repository-url` argument. By default, `twine` uploads to https://pypi.org. When you execute `pip install`, just remove `--index-url` argument as well:
+Do the same commands above, and just remove the `--repository-url` argument. By default, `twine` uploads to https://pypi.org. When you execute `pip install`, just remove `--index-url` argument as well. Make sure that you added the token to `.pypirc` too:
+
+```ini
+[pypi]
+ username = __token__
+ password = pypi-[your-token-here]
+```
+
+```bash
+# Publish the .tar.gz and .whl files. The "pypi" remote repository will be used by default
+twine upload dist/*
+```
+
+## Install from remote
 
 ```bash
 pip install surface_reconstruction
