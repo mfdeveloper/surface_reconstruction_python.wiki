@@ -63,3 +63,9 @@ pip install surface_reconstruction
 ```
 
 if everything is all right, your package is installed in your local python environment and you can import and use it 😃
+
+## REFERENCES
+
+- [Python: Creating a pip installable package](https://betterscientificsoftware.github.io/python-for-hpc/tutorials/python-pypi-packaging)
+- [PEP 517: Build System Support](https://setuptools.readthedocs.io/en/latest/build_meta.html)
+- [Build Your First pip Package](https://dzone.com/articles/executable-package-pip-install)
