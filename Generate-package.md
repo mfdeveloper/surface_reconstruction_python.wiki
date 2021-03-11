@@ -7,7 +7,9 @@ So, for create a `.whl` (Wheel) and `tar.gz` files, enter on this repository fol
 python -m build --sdist --wheel .
 ```
 
-After that, will be generated a folder called `dist` with the files: `surface_reconstruction-0.1.1.dev1-py3-none-any.whl` and `surface_reconstruction-0.1.1.dev1-tar.gz`. These files may contains the suffix `dirty`, if your current branch contains uncommitted changes. Something like this below:
+After that, will be generated a folder called `dist` with the files: `surface_reconstruction-0.1.1.dev1-py3-none-any.whl` and `surface_reconstruction-0.1.1.dev1-tar.gz`. These files may contains the suffix `dirty`, if your current branch contains uncommitted changes. 
+
+The folder structure would be something like this:
 
 ```bash
 
@@ -18,7 +20,9 @@ After that, will be generated a folder called `dist` with the files: `surface_re
         |-surface_reconstruction-0.1.1.dev1+dirty-py3-none-any.whl
 ```
 
-> The version of these files are generated from the last local [git tag](https://git-scm.com/book/en/v2/Git-Basics-Tagging), and increment +1. A file `version.py` is generated  with this as well
+> **Tip 1:** The version of these files are generated from the last local [git tag](https://git-scm.com/book/en/v2/Git-Basics-Tagging), and increment +1. A file `version.py` is generated  with this as well
+
+> **Tip 2:** The suffix `dev` is added only if your [git tag](https://git-scm.com/book/en/v2/Git-Basics-Tagging) is some commits behind your current branch. For more information, see: [setuptools-scm versioning scheme](https://pypi.org/project/setuptools-scm)
 
 ## Install locally
 
@@ -40,18 +44,27 @@ pip install dist/surface_reconstruction-x.x.x.tar.gz
 
 First, publish to https://test.pypi.org and verify if everything is ok with this package:
 
+1. Register a account in https://test.pypi.org and create a new token. Copy this token and paste in a file `$HOME/.pypirc` with something like this:
+
+```ini
+# Test: test.pypi.org
+[testpypi]
+  username = __token__
+  password = pypi-[your-token-here]
+```
+
 ```bash
 # Install "twine" package if is not installed
 pip install twine
 
-# Publish the .tar.gz and .whl files
-twine upload --repository-url https://test.pypi.org/legacy/ dist/*
+# Publish the .tar.gz and .whl files. Use the "testpypi" defined in .pypirc file
+twine upload --repository testpypi dist/*
 ```
 
 Now, you can test `pip install` from the command line:
 
 ```bash
-pip install --index-url https://test.pypi.org/simple surface_reconstruction --user
+pip install --index-url https://test.pypi.org/simple surface_reconstruction
 ```
 
 ### Pypi official environment
@@ -69,3 +82,4 @@ if everything is all right, your package is installed in your local python envir
 - [Python: Creating a pip installable package](https://betterscientificsoftware.github.io/python-for-hpc/tutorials/python-pypi-packaging)
 - [PEP 517: Build System Support](https://setuptools.readthedocs.io/en/latest/build_meta.html)
 - [Build Your First pip Package](https://dzone.com/articles/executable-package-pip-install)
+- [setuptools-scm package](https://pypi.org/project/setuptools-scm)
