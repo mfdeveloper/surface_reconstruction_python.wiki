@@ -75,7 +75,7 @@ Define your interpreter in your preferable IDE (**Visual Studio, VSCode**...) fr
 
 1. Click on `File` => `Settings` => `Python Interpeter`
 2. Add your interpreter from your virtual environment (**recommended**)
-3. If you prefer, download from the official python.org FTP clicking on `"New enviroment"`, as showed in the picture below
+3. If you prefer, download from the official https://www.python.org/downloads FTP and clicking on `"New environment"`, as showed in the picture below:
 
 [[https://github.com/mfdeveloper/surface_reconstruction_python/blob/master/images/pycharm-venv-screenshot.png|alt=pycharm-python-intepreter]]
 
