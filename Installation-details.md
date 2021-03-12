@@ -78,3 +78,5 @@ Define your interpreter in your preferable IDE (**Visual Studio, VSCode**...) fr
 3. If you prefer, download from the official python.org FTP clicking on `"New enviroment"`, as showed in the picture below
 
 [[https://github.com/mfdeveloper/surface_reconstruction_python/blob/master/images/pycharm-venv-screenshot.png|alt=pycharm-python-intepreter]]
+
+> For more configuration details, see: [Pycharm: Python Integrated Tools﻿](https://www.jetbrains.com/help/pycharm/settings-tools-python-integrated-tools.html)
